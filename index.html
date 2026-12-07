@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Blog de ingl&eacute;s (English Level 6, MCER B1.1+) de Daniel Arnoby Ramirez Ardila, SENA.">
+<title>Dannii's English Notes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* Layout: masthead, then a sticky index of entries beside a single reading column. */
+:root {
+  --bg: #F4F7F6;
+  --surface: #FFFFFF;
+  --fg: #13262A;
+  --muted: #52656A;
+  --line: #D5DFDD;
+  --accent: #1B6B5A;
+  --cherry: #B3342C;
+  --soft: #E4EFEC;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1618; --surface: #142225; --fg: #E4EEEC; --muted: #9DB1B3;
+    --line: #25393C; --accent: #4FBFA3; --cherry: #F0847B; --soft: #172C2B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1618; --surface: #142225; --fg: #E4EEEC; --muted: #9DB1B3;
+  --line: #25393C; --accent: #4FBFA3; --cherry: #F0847B; --soft: #172C2B;
+  color-scheme: dark;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+/* Masthead */
+.masthead { padding-block: 44px 28px; border-bottom: 1px solid var(--line); }
+.kicker {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--cherry); margin: 0 0 14px;
+}
+.masthead h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: 1.04; letter-spacing: -.025em;
+  margin: 0 0 14px; text-wrap: balance;
+}
+.masthead p { margin: 0; max-width: 60ch; color: var(--muted); }
+
+/* Index + posts */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 24px 40px; }
+@media (min-width: 880px) {
+  .layout { grid-template-columns: 250px minmax(0, 1fr); gap: 56px; }
+  .index { position: sticky; top: 24px; align-self: start; }
+}
+.index h2 {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 500;
+}
+.index ul { list-style: none; margin: 0; padding: 0; }
+.index li { border-top: 1px solid var(--line); }
+.index li:last-child { border-bottom: 1px solid var(--line); }
+.index a {
+  display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+  padding: 9px 2px; text-decoration: none; color: var(--fg);
+  font-family: var(--font-display); font-weight: 500; font-size: 15.5px; line-height: 1.3;
+}
+.index a span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.index a:hover { color: var(--accent); }
+
+.post { padding-block: 34px 38px; border-top: 1px solid var(--line); }
+.post:first-of-type { border-top: 0; padding-top: 10px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 10px; }
+.tag {
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--cherry); background: var(--soft); padding: 3px 9px; border-radius: 4px;
+}
+.read { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.post h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  line-height: 1.15; letter-spacing: -.015em; margin: 0 0 16px; text-wrap: balance;
+}
+.post p { max-width: 66ch; margin: 0 0 1em; }
+.post blockquote {
+  max-width: 62ch; margin: 1.2em 0; padding: 2px 0 2px 18px;
+  border-left: 3px solid var(--accent); font-style: italic; color: var(--muted);
+}
+.check { list-style: none; padding: 0; margin: 0 0 1.2em; max-width: 62ch; }
+.check li { padding: 8px 0 8px 30px; position: relative; border-bottom: 1px solid var(--line); }
+.check li::before { content: "\2713"; position: absolute; left: 4px; color: var(--accent); font-weight: 600; }
+.check strong { font-family: var(--font-display); font-weight: 700; }
+
+.focus {
+  max-width: 66ch; margin-top: 22px; padding: 16px 18px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+.focus h3 {
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 8px; font-weight: 500;
+}
+.focus p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chips li { font-family: var(--font-mono); font-size: 12.5px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+.ask { font-family: var(--font-display); font-weight: 500; color: var(--accent); margin-top: 18px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 22px 28px; color: var(--muted); font-size: 14px; }
+footer p { margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<header class="wrap masthead">
+  <p class="kicker">English Level 6 &middot; MCER B1.1+ &middot; SENA</p>
+  <h1>Dannii's English Notes</h1>
+  <p>A learner's blog from the Coffee Region of Colombia: about me, my work as a future developer, and two topics I studied this term. Published 6 December 2026.</p>
+</header>
+
+<div class="wrap layout">
+  <nav class="index" aria-label="Blog entries">
+    <h2>Entries</h2>
+    <ul>
+      <li><a href="#welcome">Hello from Quindío <span>3 min</span></a></li>
+      <li><a href="#interests">What I like doing <span>3 min</span></a></li>
+      <li><a href="#routine">A day in my life <span>3 min</span></a></li>
+      <li><a href="#work">English at work <span>4 min</span></a></li>
+      <li><a href="#travel">Coffee Region trip <span>3 min</span></a></li>
+      <li><a href="#media">Critical thinking <span>4 min</span></a></li>
+      <li><a href="#crime">Crime and punishment <span>5 min</span></a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <article class="post" id="welcome">
+      <div class="meta"><span class="tag">About me</span><span class="read">3 min read</span></div>
+      <h2>Hello from Quindío</h2>
+      <p>Hi, I'm Daniel, but my friends call me Dannii. I live in Quindío, in the middle of Colombia's Coffee Region, and I'm studying Analysis and Development of Software at SENA. This year I have been working on my English in the Level 6 course, and this blog is the place where I put that work together.</p>
+      <p>You will find seven entries here. Three of them are about my life: my interests, my daily routine and the place where I live. One is about English at work, because I want to be a developer. The last two are more serious. One is about critical thinking and media literacy, and the other is about crime and punishment.</p>
+      <p>My goal is simple. If I write regularly, my English will get better. I'm not perfect, and I still make mistakes, but I'm learning from them.</p>
+      <div class="focus">
+        <h3>Language focus</h3>
+        <p>Present perfect continuous, first conditional.</p>
+        <ul class="chips"><li>get better</li><li>put together</li><li>make mistakes</li><li>goal</li></ul>
+      </div>
+      <p class="ask">What are you learning right now?</p>
+    </article>
+
+    <article class="post" id="interests">
+      <div class="meta"><span class="tag">Hobbies and interests</span><span class="read">3 min read</span></div>
+      <h2>What I like doing</h2>
+      <p>I enjoy building things with code. I'm interested in web development with HTML, CSS and JavaScript, and I like working with databases and with Python. Lately I have been reading about artificial intelligence, because it is changing how developers work.</p>
+      <p>I used to think that English was only a school subject. Now I know it is a tool. Most documentation, tutorials and forums for programmers are written in English, so every new word I learn helps me understand a bit more of that world.</p>
+      <p>When I have free time, I like trying a new tool or making a small project just for fun. I would rather finish a small project than start a big one and leave it half done.</p>
+      <div class="focus">
+        <h3>Language focus</h3>
+        <p>Like, enjoy and be interested in + -ing. Used to for past habits. Would rather.</p>
+        <ul class="chips"><li>database</li><li>documentation</li><li>tutorial</li><li>half done</li></ul>
+      </div>
+      <p class="ask">What do you do in your free time?</p>
+    </article>
+
+    <article class="post" id="routine">
+      <div class="meta"><span class="tag">Daily life</span><span class="read">3 min read</span></div>
+      <h2>A day in my life as a student</h2>
+      <p>My day usually starts early with a cup of coffee. That is normal here, and I think it is one of the best parts of living in this region. After breakfast I check my tasks and decide what I have to do first.</p>
+      <p>I often study in short blocks: I read, I practise, and then I take a break. I rarely study for more than an hour without stopping, because I forget things when I'm tired. When a deadline is close, I make a list and finish one task at a time.</p>
+      <p>In the evening I spend time with my family. We eat together and talk about the day. Before going to bed, I sometimes listen to something in English, like a podcast or a video, so my brain hears the language one more time.</p>
+      <div class="focus">
+        <h3>Language focus</h3>
+        <p>Adverbs of frequency (usually, often, rarely, sometimes), time expressions, have to.</p>
+        <ul class="chips"><li>deadline</li><li>break</li><li>task</li><li>podcast</li></ul>
+      </div>
+      <p class="ask">How does your day start?</p>
+    </article>
+
+    <article class="post" id="work">
+      <div class="meta"><span class="tag">Work</span><span class="read">4 min read</span></div>
+      <h2>English at work for a developer</h2>
+      <p>People say that you can program without English, but I don't agree. Error messages, commands, documentation and many questions on technical forums appear in English. If I didn't understand them, I would lose a lot of time.</p>
+      <p>There are also situations where I must speak or write. In a team meeting, for example, developers usually give a short update. A simple model works well:</p>
+      <blockquote>Yesterday I finished the login form. Today I'm going to connect it to the database. I'm blocked by a bug in the API, so I could use some help.</blockquote>
+      <p>My advice to other learners is this: you should read the documentation of the tools you use, and you should try to write your commit messages and code comments in English. It is a small habit, but it gives you daily practice.</p>
+      <div class="focus">
+        <h3>Language focus</h3>
+        <p>Modal verbs (should, must, could), reported speech (people say that...), second conditional.</p>
+        <ul class="chips"><li>bug</li><li>commit message</li><li>update</li><li>blocked</li><li>requirement</li></ul>
+      </div>
+      <p class="ask">Which English words do you see every day in your work?</p>
+    </article>
+
+    <article class="post" id="travel">
+      <div class="meta"><span class="tag">Travel</span><span class="read">3 min read</span></div>
+      <h2>A weekend in the Coffee Region</h2>
+      <p>Many travellers come to Quindío for the landscapes. The Cocora Valley is famous for its tall wax palms, which are the national tree of Colombia. Salento and Filandia are small towns with colourful houses, craft shops and views of the mountains. You can also visit a coffee farm and see how the beans are picked, dried and roasted.</p>
+      <p>If I had a free weekend and a visitor from another country, I would take them to Salento on Saturday and to a coffee farm on Sunday. We would walk, taste the coffee and take a lot of photos. I would also tell them to bring a jacket, because the weather in the mountains can change quickly.</p>
+      <p>Travelling in your own region teaches you something new. You see familiar places with different eyes.</p>
+      <div class="focus">
+        <h3>Language focus</h3>
+        <p>Second conditional for imaginary situations, giving suggestions, descriptive adjectives.</p>
+        <ul class="chips"><li>landscape</li><li>wax palm</li><li>coffee farm</li><li>roasted</li><li>view</li></ul>
+      </div>
+      <p class="ask">If you could visit any place in your country, where would you go?</p>
+    </article>
+
+    <article class="post" id="media">
+      <div class="meta"><span class="tag">Critical thinking and media literacy</span><span class="read">4 min read</span></div>
+      <h2>Don't share it before you check it</h2>
+      <p>Every day we see headlines, videos and messages on our phones. Some are true, some are false, and many are simply incomplete. Media literacy means asking questions about what we read, and critical thinking means not accepting an idea only because it looks convincing or because many people share it.</p>
+      <p>Imagine that a friend sends you a message that says a popular app will start charging for everything tomorrow. It sounds urgent, so you want to forward it. If I saw that message, I would stop and ask four questions first:</p>
+      <ul class="check">
+        <li><strong>Who wrote it?</strong> Is the author or the website known and reliable?</li>
+        <li><strong>What is the evidence?</strong> Are there data, documents or links, or only opinions?</li>
+        <li><strong>When was it published?</strong> An old story can look like fresh news.</li>
+        <li><strong>Who benefits?</strong> Does someone get money, votes or attention if I believe it?</li>
+      </ul>
+      <p>After that, I would look for the same story in two or three other sources. If the company had really announced the change, its official page would say so. A fact-checking website can also help, and so can a reverse image search when a photo looks suspicious.</p>
+      <p>As a software student, I also apply this to AI tools. They answer quickly and sound sure of themselves, but they can make mistakes. I think we should treat their answers as a first draft and confirm important facts in a reliable source.</p>
+      <div class="focus">
+        <h3>Language focus</h3>
+        <p>Second conditional (If I saw..., I would...), imperatives, reported speech (a message that says...).</p>
+        <ul class="chips"><li>headline</li><li>source</li><li>evidence</li><li>bias</li><li>clickbait</li><li>fact-check</li><li>misinformation</li></ul>
+      </div>
+      <p class="ask">What do you do when you see a headline that makes you angry?</p>
+    </article>
+
+    <article class="post" id="crime">
+      <div class="meta"><span class="tag">Crime and punishment</span><span class="read">5 min read</span></div>
+      <h2>What should a punishment do?</h2>
+      <p>Crimes are different, and so are their punishments. Theft and fraud harm people's property. Violent crimes harm people's bodies and safety. Today there is also cybercrime, such as phishing, where criminals send fake messages to steal passwords. Depending on the case, a person can receive a fine, do community service or be sentenced to prison.</p>
+      <p>People disagree about the purpose of punishment. Some say that it should protect society and discourage others from committing the same crime, so the sentence has to be firm. Others say that prison alone does not solve the problem, and that education and job training help offenders change their lives and avoid returning to crime. Both groups want a safer community, but they choose different ways to get there.</p>
+      <p>In my opinion, a good system needs both ideas. A serious crime must have consequences, and victims need justice. At the same time, a person who has learned and changed should have a chance to start again. I'm still thinking about where to draw the line, and I understand that it is not an easy question.</p>
+      <p>The topic is close to my future profession. Imagine that a bank was robbed online last year and that the thieves entered through a weak password. It is only an example, but it shows a point: if the bank had asked for a second verification step, the attack might have failed. Developers can prevent many crimes by writing secure software and by protecting users' data.</p>
+      <div class="focus">
+        <h3>Language focus</h3>
+        <p>Third conditional (If the bank had asked..., the attack might have failed), passive voice (be sentenced, was robbed), reported speech (Some say that...), expressing opinions.</p>
+        <ul class="chips"><li>theft</li><li>fraud</li><li>cybercrime</li><li>phishing</li><li>fine</li><li>community service</li><li>sentence</li><li>offender</li></ul>
+      </div>
+      <p class="ask">Should punishment focus more on justice or on a second chance?</p>
+    </article>
+  </main>
+</div>
+
+<footer class="wrap">
+  <p>Daniel Arnoby Ramirez Ardila &middot; SENA, Tecnolog&iacute;a en An&aacute;lisis y Desarrollo de Software &middot; Montenegro, Quind&iacute;o.</p>
+  <p>Evidencia GA4-240202501-AA1-EV03, Blog (English Level 6, MCER B1.1+).</p>
+</footer>
+</body>
+</html>
